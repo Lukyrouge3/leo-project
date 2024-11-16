@@ -8,6 +8,9 @@
 	import { Toaster, toast } from "svelte-sonner";
 	import * as z from "zod";
 
+	const { data } = $props();
+	const { supabase } = data; 
+
 	let email = $state("");
 	let password = $state("");
 	let errorMessage = $state("");
@@ -17,14 +20,21 @@
 		password: z.string().min(8, "Password must be at least 8 characters long"),
 	});
 
-	function handleLogin() {
+	async function handleLogin() {
 		try {
 			loginSchema.parse({ email, password });
 			errorMessage = "";
-			// Here you would typically make an API call to authenticate the user
-			// For demonstration, we'll just show a success message
-			console.log("Login successful");
+			
+			const { error } = await supabase.auth.signInWithPassword({ email, password });
+			if (error) {
+				errorMessage = error.message;
+				return;
+			}
+
 			toast.success("Login successful");
+			setTimeout(() => {
+				window.location.href = "/";
+			}, 2000);
 		} catch (error) {
 			if (error instanceof z.ZodError) {
 				errorMessage = error.errors[0].message;
@@ -45,7 +55,6 @@
 	}
 </script>
 
-<div class="container mx-auto px-4 max-w-md h-screen flex flex-col justify-center">
 	<Card>
 		<CardHeader class="space-y-1">
 			<div class="flex items-center justify-center mb-4">
@@ -95,8 +104,7 @@
 	<div class="mt-4 text-center">
 		<a href="/forgot-password" class="text-sm text-indigo-500 hover:underline">Forgot password?</a>
 		<p class="mt-2 text-sm text-gray-600">
-			Don't have an account? <a href="/signup" class="text-indigo-500 hover:underline">Sign up</a>
+			Don't have an account? <a href="/register" class="text-indigo-500 hover:underline">Sign up</a>
 		</p>
 	</div>
 	<Toaster />
-</div>

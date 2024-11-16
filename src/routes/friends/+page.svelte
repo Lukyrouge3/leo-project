@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { Button } from "$lib/components/ui/button";
 	import { Input } from "$lib/components/ui/input";
 	import { ScrollArea } from "$lib/components/ui/scroll-area";
@@ -19,7 +19,7 @@
 
 	let filteredFriends = $derived(friends.filter((friend) => friend.name.toLowerCase().includes(searchQuery.toLowerCase()) || friend.instrument.toLowerCase().includes(searchQuery.toLowerCase())));
 
-	function startChat(friendName) {
+	function startChat(friendName: string) {
 		toast.success(`Starting chat with ${friendName}`);
 	}
 
