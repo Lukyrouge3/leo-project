@@ -12,6 +12,7 @@
 	import * as RadioGroup from "$lib/components/ui/radio-group";
     import { onMount } from "svelte";
     import { browser } from "$app/environment";
+    import { PUBLIC_GEOCODING_API } from "$env/static/public";
 
 	const { data } = $props();
 	const { supabase } = data; 
@@ -86,8 +87,10 @@
 				return;
 			}
 
+			const geocoding = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.coords.latitude}&lon=${coords.coords.longitude}&zoom=18&addressdetails=1`)).json();
+
 			const {data: locationData, error: locationError} = await supabase.from('locations').insert([
-				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude }
+				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude, city: geocoding.address.town, country: geocoding.address.country }
 			]).select().single();
 
 			if (locationError) {

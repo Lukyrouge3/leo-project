@@ -22,9 +22,9 @@ export const load: PageLoad = async ({ parent }) => {
 			return;
 		}
 
-		const { data: userLocations, error: locationError } = await supabase.rpc("calculate_distances", {
-			user_lat: profile.latitude,
-			user_lng: profile.latitude,
+		const { data: userLocations, error: locationError } = await supabase.rpc("get_locations_with_distance", {
+			ref_lat: profile.latitude,
+			ref_lon: profile.latitude,
 		});
 		if (locationError) {
 			console.error(locationError);

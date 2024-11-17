@@ -20,12 +20,6 @@
 
 	if (!musicians) musicians = [];
 
-	// const musicians = [
-	// 	{ id: 1, name: "Alex Smith", instrument: "Guitar", genre: ["Rock", "Pop"], rating: 4.5, image: "https://placehold.co/400" },
-	// 	{ id: 2, name: "Emma Johnson", instrument: "Drums", genre: ["Jazz"], rating: 4.8, image: "https://placehold.co/400" },
-	// 	{ id: 3, name: "Michael Brown", instrument: "Bass", genre: ["Pop"], rating: 4.2, image: "https://placehold.co/400" },
-	// ];
-
 	let filteredMusicians = $derived(musicians.filter((musician) => musician.name.toLowerCase().includes(searchQuery.toLowerCase()) && (selectedGenre === "" || musician.music_styles.includes(selectedGenre))));
 
 	function toggleMobileMenu() {
@@ -68,7 +62,7 @@
 						<CardTitle>{musician.name}</CardTitle>
 						<CardDescription>
 							<span class="font-bold capitalize">{musician.instruments.join(", ")}</span>
-							<br>{#if locations && locations.find(l => l.user_id == musician.user_id)}<span>{Math.round(locations.find(l => l.user_id == musician.user_id)!.distance_kilometers)} km</span>{/if}
+							<br>{#if locations && locations.find(l => l.user_id == musician.user_id)}<span>{Math.round(locations.find(l => l.user_id == musician.user_id)!.distance_km)} km</span>{/if}
 						</CardDescription>
 					</div>
 				</div>
