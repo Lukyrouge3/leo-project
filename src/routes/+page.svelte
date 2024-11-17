@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { Button } from "$lib/components/ui/button";
 	import { Input } from "$lib/components/ui/input";
 	import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "$lib/components/ui/select";
@@ -9,17 +9,24 @@
 	import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "$lib/components/ui/dropdown-menu";
 	import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "$lib/components/ui/sheet";
 
+	const {data} = $props();
+	let { musicians, locations } = data;
+
+	console.log(locations);
+
 	let searchQuery = $state("");
 	let selectedGenre = $state("");
 	let isMobileMenuOpen = $state(false);
 
-	const musicians = [
-		{ id: 1, name: "Alex Smith", instrument: "Guitar", genre: ["Rock", "Pop"], rating: 4.5, image: "https://placehold.co/400" },
-		{ id: 2, name: "Emma Johnson", instrument: "Drums", genre: ["Jazz"], rating: 4.8, image: "https://placehold.co/400" },
-		{ id: 3, name: "Michael Brown", instrument: "Bass", genre: ["Pop"], rating: 4.2, image: "https://placehold.co/400" },
-	];
+	if (!musicians) musicians = [];
 
-	let filteredMusicians = $derived(musicians.filter((musician) => musician.name.toLowerCase().includes(searchQuery.toLowerCase()) && (selectedGenre === "" || musician.genre.includes(selectedGenre))));
+	// const musicians = [
+	// 	{ id: 1, name: "Alex Smith", instrument: "Guitar", genre: ["Rock", "Pop"], rating: 4.5, image: "https://placehold.co/400" },
+	// 	{ id: 2, name: "Emma Johnson", instrument: "Drums", genre: ["Jazz"], rating: 4.8, image: "https://placehold.co/400" },
+	// 	{ id: 3, name: "Michael Brown", instrument: "Bass", genre: ["Pop"], rating: 4.2, image: "https://placehold.co/400" },
+	// ];
+
+	let filteredMusicians = $derived(musicians.filter((musician) => musician.name.toLowerCase().includes(searchQuery.toLowerCase()) && (selectedGenre === "" || musician.music_styles.includes(selectedGenre))));
 
 	function toggleMobileMenu() {
 		isMobileMenuOpen = !isMobileMenuOpen;
@@ -59,15 +66,18 @@
 					</Avatar>
 					<div>
 						<CardTitle>{musician.name}</CardTitle>
-						<CardDescription><span class="font-bold">{musician.instrument}</span> <br>Hello world !</CardDescription>
+						<CardDescription>
+							<span class="font-bold capitalize">{musician.instruments.join(", ")}</span>
+							<br>{#if locations && locations.find(l => l.user_id == musician.user_id)}<span>{Math.round(locations.find(l => l.user_id == musician.user_id)!.distance_kilometers)} km</span>{/if}
+						</CardDescription>
 					</div>
 				</div>
 			</CardHeader>
 			<CardContent>
 				<div class="flex flex-row justify-between items-center">
 					<div class="flex items-center space-x-1">
-						{#each musician.genre as genre}
-							<Badge class="bg-indigo-500 hover:bg-teal-500">{genre}</Badge>
+						{#each musician.music_styles as genre}
+							<Badge class="bg-indigo-500 hover:bg-teal-500 capitalize">{genre}</Badge>
 						{/each}
 					</div>
 					<!-- <span class="text-yellow-400 font-semibold">★ {musician.rating}</span> -->
