@@ -59,6 +59,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      locations: {
+        Row: {
+          id: number
+          latitude: number
+          longitude: number
+          user_id: string | null
+        }
+        Insert: {
+          id?: number
+          latitude: number
+          longitude: number
+          user_id?: string | null
+        }
+        Update: {
+          id?: number
+          latitude?: number
+          longitude?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locations_user_id_fkey"
+            columns: ["user_id"]
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -98,10 +126,31 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      locations_with_distance: {
+        Row: {
+          distance_km: number | null
+          latitude: number | null
+          location_id: number | null
+          location_name: string | null
+          longitude: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      get_locations_with_distance: {
+        Args: {
+          ref_lat: number
+          ref_lon: number
+        }
+        Returns: {
+          location_id: number
+          location_name: string
+          latitude: number
+          longitude: number
+          distance_km: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

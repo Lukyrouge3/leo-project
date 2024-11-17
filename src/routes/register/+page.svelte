@@ -43,11 +43,6 @@
 		});
 	}
 
-	onMount(() => {
-		if (browser)
-			getPosition({}).then(alert).catch(alert);
-	});
-
 	async function handleRegister() {
 		try {
 			registerSchema.parse({ name, email, password, confirmPassword, musicStyles, instruments });
@@ -62,35 +57,44 @@
 				return;
 			}
 
-			const coords = await getPosition({});
-			console.log(coords);
+			const coords: GeolocationPosition = await getPosition({enableHighAccuracy: true}) as GeolocationPosition;
 
 
-			// const { data, error } = await supabase.auth.signUp({
-			// 	email,
-			// 	password,
-			// });
+			const { data, error } = await supabase.auth.signUp({
+				email,
+				password,
+			});
 
-			// if (error) {
-			// 	errorMessage = error.message;
-			// 	await supabase.auth.signOut();
-			// 	return;
-			// }
+			if (error) {
+				errorMessage = error.message;
+				await supabase.auth.signOut();
+				return;
+			}
 
-			// if (!data || !data.user) {
-			// 	errorMessage = "An unexpected error occurred";
-			// 	return;
-			// }
+			if (!data || !data.user) {
+				errorMessage = "An unexpected error occurred";
+				return;
+			}
 
-			// const {data: profileData, error: profileError} = await supabase.from('profiles').insert([
-			// 	{ user_id: data.user.id, name, music_styles: musicStyles.map((style) => style.value), instruments: instruments.map((instrument) => instrument.value), level }
-			// ]).select().single();
+			const {data: profileData, error: profileError} = await supabase.from('profiles').insert([
+				{ user_id: data.user.id, name, music_styles: musicStyles.map((style) => style.value), instruments: instruments.map((instrument) => instrument.value), level }
+			]).select().single();
 
-			// if (profileError) {
-			// 	errorMessage = profileError.message;
-			// 	await supabase.auth.signOut();
-			// 	return;
-			// }
+			if (profileError) {
+				errorMessage = profileError.message;
+				await supabase.auth.signOut();
+				return;
+			}
+
+			const {data: locationData, error: locationError} = await supabase.from('locations').insert([
+				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude }
+			]).select().single();
+
+			if (locationError) {
+				errorMessage = locationError.message;
+				await supabase.auth.signOut();
+				return;
+			}
 
 			toast.success("Registration successful");
 			setTimeout(() => {
