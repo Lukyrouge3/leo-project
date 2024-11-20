@@ -44,6 +44,8 @@
 		});
 	}
 
+	let debug = $state("");
+
 	async function handleRegister() {
 		try {
 			registerSchema.parse({ name, email, password, confirmPassword, musicStyles, instruments });
@@ -89,6 +91,8 @@
 
 			const geocoding = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.coords.latitude}&lon=${coords.coords.longitude}&zoom=18&addressdetails=1`)).json();
 
+			debug = JSON.stringify({geocoding, coords});
+
 			const {data: locationData, error: locationError} = await supabase.from('locations').insert([
 				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude, city: geocoding.address.town, country: geocoding.address.country }
 			]).select().single();
@@ -124,6 +128,7 @@
 </script>
 
 <div class="container mx-auto px-4 max-w-md min-h-screen flex flex-col justify-center py-8">
+	{debug}
 	<Card>
 		<CardHeader class="space-y-1">
 			<div class="flex items-center justify-center mb-4">
