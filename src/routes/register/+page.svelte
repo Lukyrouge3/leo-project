@@ -94,7 +94,7 @@
 			debug = JSON.stringify({geocoding, coords});
 
 			const {data: locationData, error: locationError} = await supabase.from('locations').insert([
-				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude, city: geocoding.address.town, country: geocoding.address.country }
+				{ user_id: data.user.id, latitude: coords.coords.latitude, longitude: coords.coords.longitude, city: geocoding.address.town || geocoding.address.city || "UNKNOWN", country: geocoding.address.country || "UNKNOWN" }
 			]).select().single();
 
 			if (locationError) {
@@ -128,7 +128,7 @@
 </script>
 
 <div class="container mx-auto px-4 max-w-md min-h-screen flex flex-col justify-center py-8">
-	{debug}
+	<!-- {debug} -->
 	<Card>
 		<CardHeader class="space-y-1">
 			<div class="flex items-center justify-center mb-4">
