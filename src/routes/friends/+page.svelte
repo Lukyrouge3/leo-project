@@ -37,7 +37,7 @@
 				</Button>
 				<div class="flex items-center">
 					<Music class="h-6 w-6 text-indigo-500 mr-2" />
-					<CardTitle class="text-xl font-bold">BandMate Friends</CardTitle>
+					<CardTitle class="text-xl font-bold">JaMate Friends</CardTitle>
 				</div>
 			</div>
 			<Avatar>

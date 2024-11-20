@@ -30,7 +30,7 @@
 	<header class="py-4 flex justify-between items-center">
 		<div class="flex items-center space-x-2">
 			<Music size={24} />
-			<h1 class="text-2xl font-bold">BandMate</h1>
+			<h1 class="text-2xl font-bold">JaMate</h1>
 		</div>
 		<nav class="hidden md:flex space-x-4">
 			<a href="/" class="text-gray-600 hover:text-gray-900">Home</a>
@@ -73,7 +73,7 @@
 
 	<main class="py-8">
 		<div class="flex flex-col mb-8">
-			<h2 class="text-3xl font-bold mb-4">Find Your Perfect Bandmate</h2>
+			<h2 class="text-3xl font-bold mb-4">Find Your Perfect JaMate</h2>
 			<div class="flex flex-col space-y-2 w-full">
 				<div class="relative w-full">
 					<Search class="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -128,7 +128,7 @@
 
 	<footer class="py-4 mt-8 border-t">
 		<div class="flex flex-col md:flex-row justify-between items-center">
-			<p class="text-sm text-gray-600 mb-2 md:mb-0">© 2023 BandMate. All rights reserved.</p>
+			<p class="text-sm text-gray-600 mb-2 md:mb-0">© 2023 JaMate. All rights reserved.</p>
 			<div class="flex space-x-4">
 				<a href="/terms" class="text-sm text-gray-600 hover:text-gray-900">Terms</a>
 				<a href="/privacy" class="text-sm text-gray-600 hover:text-gray-900">Privacy</a>

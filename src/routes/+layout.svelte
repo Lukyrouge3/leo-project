@@ -1,14 +1,10 @@
 <script lang="ts">
 import "../app.css";
 import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "$lib/components/ui/select";
-	import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "$lib/components/ui/card";
 	import { Avatar, AvatarImage, AvatarFallback } from "$lib/components/ui/avatar";
-	import { Badge } from "$lib/components/ui/badge";
-	import { Search, Music, Menu } from "lucide-svelte";;
+	import { Music, Menu } from "lucide-svelte";;
 	import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "$lib/components/ui/dropdown-menu";
-	import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "$lib/components/ui/sheet";
+	import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "$lib/components/ui/sheet";
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -18,7 +14,7 @@ import { Button } from "$lib/components/ui/button";
 	<header class="py-4 flex justify-between items-center">
 		<div class="flex items-center space-x-2">
 			<Music size={24} />
-			<a class="text-2xl font-bold" href="/">BandMate</a>
+			<a class="text-2xl font-bold" href="/">JaMate</a>
 		</div>
 		<nav class="hidden md:flex space-x-4">
 			<a href="/" class="text-gray-600 hover:text-gray-900">Home</a>
@@ -34,7 +30,7 @@ import { Button } from "$lib/components/ui/button";
 				<DropdownMenu>
 					<DropdownMenuTrigger>
 						<Avatar>
-							<AvatarImage src="/images/user.png" alt="User" />
+							<AvatarImage src="https://api.multiavatar.com/Binx Bond.png" alt="User" />
 							<AvatarFallback>U</AvatarFallback>
 						</Avatar>
 					</DropdownMenuTrigger>
@@ -75,7 +71,7 @@ import { Button } from "$lib/components/ui/button";
 
 	<footer class="py-4 mt-8 border-t">
 		<div class="flex flex-col md:flex-row justify-between items-center">
-			<p class="text-sm text-gray-600 mb-2 md:mb-0">© 2023 BandMate. All rights reserved.</p>
+			<p class="text-sm text-gray-600 mb-2 md:mb-0">© 2023 JaMate. All rights reserved.</p>
 			<div class="flex space-x-4">
 				<a href="/terms" class="text-sm text-gray-600 hover:text-gray-900">Terms</a>
 				<a href="/privacy" class="text-sm text-gray-600 hover:text-gray-900">Privacy</a>

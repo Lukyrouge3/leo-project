@@ -15,49 +15,58 @@
 	} from "$lib/components/ui/card";
 	import { Send, Music, Menu } from "lucide-svelte";
 	import { Toaster, toast } from "svelte-sonner";
+    import type { Tables } from "@/supabase.js";
 
-	let messages = $state([
-		{
-			id: 1,
-			sender: "John",
-			content: "Hey! Are you looking for a guitarist?",
-			time: "10:00 AM",
-			isSelf: false,
-		},
-		{
-			id: 2,
-			sender: "You",
-			content: "Yes, we need a lead guitarist for our band!",
-			time: "10:05 AM",
-			isSelf: true,
-		},
-		{
-			id: 3,
-			sender: "John",
-			content:
-				"Great! I have 5 years of experience. Can we set up an audition?",
-			time: "10:10 AM",
-			isSelf: false,
-		},
-	]);
+	// let messages = $state([
+	// 	{
+	// 		id: 1,
+	// 		sender: "John",
+	// 		content: "Hey! Are you looking for a guitarist?",
+	// 		time: "10:00 AM",
+	// 		isSelf: false,
+	// 	},
+	// 	{
+	// 		id: 2,
+	// 		sender: "You",
+	// 		content: "Yes, we need a lead guitarist for our band!",
+	// 		time: "10:05 AM",
+	// 		isSelf: true,
+	// 	},
+	// 	{
+	// 		id: 3,
+	// 		sender: "John",
+	// 		content:
+	// 			"Great! I have 5 years of experience. Can we set up an audition?",
+	// 		time: "10:10 AM",
+	// 		isSelf: false,
+	// 	},
+	// ]);
+
+	const { data } = $props();
+	const { supabase, initial_messages, profile, contact } = data;
+
+	let messages: Tables<'chat_messages'>[] = $state(initial_messages || []);
+
+	const handleNewMessages = (payload: any) => {
+		console.log(payload, contact);
+		const new_message = payload.new as Tables<"chat_messages">;
+
+		// if (new_message.sender_id === contact!.id || new_message.receiver_id === contact!.id)
+			messages.push(new_message);
+	}
+	supabase.channel('supabase_realtime').on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'chat_messages'}, handleNewMessages).subscribe();
 
 	let newMessage = $state("");
 
-	function sendMessage() {
+	async function sendMessage() {
 		if (newMessage.trim() === "") return;
 
-		const newMsg = {
-			id: messages.length + 1,
-			sender: "You",
-			content: newMessage,
-			time: new Date().toLocaleTimeString([], {
-				hour: "2-digit",
-				minute: "2-digit",
-			}),
-			isSelf: true,
-		};
+		await supabase.from("chat_messages").insert({
+				sender_id: profile!.id,
+				receiver_id: contact!.id,
+				message: newMessage,
+			});
 
-		messages = [...messages, newMsg];
 		newMessage = "";
 		toast.success("Message sent");
 	}
@@ -74,19 +83,17 @@
 	<div class="flex-grow p-4 overflow-hidden flex flex-col">
 		<ScrollArea class="h-3/4 pr-4">
 			<div class="space-y-4">
-				{#each messages as message (message.id)}
-					<div
-						class={`flex ${message.isSelf ? "justify-end" : "justify-start"}`}
-					>
-						<div
-							class={`max-w-[70%] ${message.isSelf ? "bg-indigo-500 text-white" : "bg-gray-200 text-gray-800"} rounded-lg p-3`}
-						>
+				{#each messages as message}
+					{@const sender = profile!.id === message.sender_id ? profile!.name : contact!.name}
+					{@const isSelf = profile!.id === message.sender_id}
+					<div class={`flex ${isSelf ? "justify-end" : "justify-start"}`}>
+						<div class={`max-w-[70%] ${isSelf ? "bg-indigo-500 text-white" : "bg-gray-200 text-gray-800"} rounded-lg p-3`}>
 							<p class="text-sm font-semibold mb-1">
-								{message.sender}
+								{sender}
 							</p>
-							<p>{message.content}</p>
+							<p>{message.message}</p>
 							<p class="text-xs mt-1 opacity-70">
-								{message.time}
+								{new Date(message.created_at).toLocaleString()}
 							</p>
 						</div>
 					</div>

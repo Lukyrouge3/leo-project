@@ -59,20 +59,66 @@ export type Database = {
   }
   public: {
     Tables: {
+      chat_messages: {
+        Row: {
+          created_at: string
+          deleted: boolean
+          id: number
+          message: string
+          receiver_id: number
+          sender_id: number
+        }
+        Insert: {
+          created_at?: string
+          deleted?: boolean
+          id?: number
+          message: string
+          receiver_id: number
+          sender_id: number
+        }
+        Update: {
+          created_at?: string
+          deleted?: boolean
+          id?: number
+          message?: string
+          receiver_id?: number
+          sender_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_receiver_id_fkey"
+            columns: ["receiver_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
+          city: string
+          country: string
           id: number
           latitude: number
           longitude: number
           user_id: string | null
         }
         Insert: {
+          city: string
+          country: string
           id?: number
           latitude: number
           longitude: number
           user_id?: string | null
         }
         Update: {
+          city?: string
+          country?: string
           id?: number
           latitude?: number
           longitude?: number
@@ -89,31 +135,37 @@ export type Database = {
       }
       profiles: {
         Row: {
+          bio: string
           created_at: string
           id: number
           instruments: string[]
           level: string
+          likes: number
           music_styles: string[]
           name: string
-          user_id: string | null
+          user_id: string
         }
         Insert: {
+          bio?: string
           created_at?: string
           id?: number
           instruments: string[]
           level: string
+          likes?: number
           music_styles: string[]
           name: string
-          user_id?: string | null
+          user_id: string
         }
         Update: {
+          bio?: string
           created_at?: string
           id?: number
           instruments?: string[]
           level?: string
+          likes?: number
           music_styles?: string[]
           name?: string
-          user_id?: string | null
+          user_id?: string
         }
         Relationships: [
           {
@@ -533,6 +585,7 @@ export type Database = {
         }
         Returns: {
           location_id: number
+          user_id: string
           distance_meters: number
           distance_kilometers: number
           distance_miles: number
@@ -1004,6 +1057,19 @@ export type Database = {
           "": string
         }
         Returns: unknown
+      }
+      get_locations_with_distance: {
+        Args: {
+          ref_lat: number
+          ref_lon: number
+        }
+        Returns: {
+          location_id: number
+          user_id: string
+          latitude: number
+          longitude: number
+          distance_km: number
+        }[]
       }
       get_proj4_from_srid: {
         Args: {
