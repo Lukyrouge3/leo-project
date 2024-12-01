@@ -12,8 +12,6 @@
 	const {data} = $props();
 	let { musicians, locations } = data;
 
-	console.log(locations);
-
 	let searchQuery = $state("");
 	let selectedGenre = $state({value: "", label: "All Genres"});
 	let selectedInstrument = $state({value: "", label: "All Instruments"});
@@ -71,7 +69,7 @@
 						<AvatarFallback>{musician.name[0]}</AvatarFallback>
 					</Avatar>
 					<div>
-						<CardTitle>{musician.name}</CardTitle>
+						<CardTitle><a href="/profile/{musician.id}">{musician.name}</a></CardTitle>
 						<CardDescription>
 							<span class="font-bold capitalize">{musician.instruments.join(", ")}</span>
 							<br>{#if locations && locations.find(l => l.user_id == musician.user_id)}<span>{Math.round(locations.find(l => l.user_id == musician.user_id)!.distance_km)} km</span>{/if}

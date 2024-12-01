@@ -99,6 +99,40 @@ export type Database = {
           },
         ]
       }
+      likes: {
+        Row: {
+          created_at: string
+          id: number
+          likee_id: number
+          liker_id: number
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          likee_id: number
+          liker_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          likee_id?: number
+          liker_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "likes_likee_id_fkey"
+            columns: ["likee_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "likes_liker_id_fkey"
+            columns: ["liker_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           city: string
@@ -135,34 +169,34 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar: string
           bio: string
           created_at: string
           id: number
           instruments: string[]
           level: string
-          likes: number
           music_styles: string[]
           name: string
           user_id: string
         }
         Insert: {
+          avatar?: string
           bio?: string
           created_at?: string
           id?: number
           instruments: string[]
           level: string
-          likes?: number
           music_styles: string[]
           name: string
           user_id: string
         }
         Update: {
+          avatar?: string
           bio?: string
           created_at?: string
           id?: number
           instruments?: string[]
           level?: string
-          likes?: number
           music_styles?: string[]
           name?: string
           user_id?: string

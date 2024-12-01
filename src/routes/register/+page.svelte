@@ -133,9 +133,9 @@
 		<CardHeader class="space-y-1">
 			<div class="flex items-center justify-center mb-4">
 				<Music size={32} class="text-indigo-500" />
-				<CardTitle class="text-3xl font-bold ml-2">BandMate</CardTitle>
+				<CardTitle class="text-3xl font-bold ml-2">JaMate</CardTitle>
 			</div>
-			<CardDescription class="text-center">Create an account to join BandMate</CardDescription>
+			<CardDescription class="text-center">Create an account to join JaMate</CardDescription>
 		</CardHeader>
 		<CardContent class="space-y-4">
 			{#if errorMessage}

@@ -31,12 +31,27 @@
 	} from "lucide-svelte";
 
 	const { data } = $props();
-	const { profile, location, supabase } = data;
+	const { profile, location, supabase, liked, my_profile } = data;
 
 	let isFollowing = $state(false);
+	let hasLiked = $state(liked != null);
+	let likes = $state(profile?.likes[0].count || 0);
+
+	const like = async () => {
+		if (hasLiked) {
+			await supabase.from("likes").delete().eq("likee_id", profile!.id).eq("liker_id", my_profile!.id);
+			likes--;
+		} else {
+			await supabase.from("likes").insert({ likee_id: profile!.id, liker_id: my_profile!.id });
+			likes++;
+		}
+
+		hasLiked = !hasLiked;
+	};
+
 </script>
 
-{#if profile && location}
+{#if profile}
 	<div class="container mx-auto p-4 max-w-md">
 		<Card class="mb-4">
 			<CardHeader class="relative pb-0">
@@ -57,7 +72,7 @@
 				<div class="text-center">
 					<CardTitle>{profile.name}</CardTitle>
 					<CardDescription
-						>{location.city}, {location.country}</CardDescription
+						>{#if location}{location.city}, {location.country}{/if}</CardDescription
 					>
 					<div class="flex justify-center space-x-1 mt-2">
 						{#each profile.instruments as instrument}
@@ -81,7 +96,7 @@
 					<p class="text-xs text-muted-foreground">Connection</p>
 				</div> -->
 					<div class="text-center">
-						<p class="font-semibold">{profile.likes}</p>
+						<p class="font-semibold">{likes}</p>
 						<p class="text-xs text-muted-foreground">Likes</p>
 					</div>
 				</div>
@@ -106,8 +121,8 @@
 				href="/chat/{profile.id}">
 				Connect
 			</Button>
-			<Button variant="outline" size="icon">
-				<Heart class="h-4 w-4" />
+			<Button variant={"outline"} size="icon" onclick={like}>
+				<Heart class="h-4 w-4 {hasLiked ? "text-red-500 fill-red-500": ""}" />
 			</Button>
 		</div>
 	</div>
