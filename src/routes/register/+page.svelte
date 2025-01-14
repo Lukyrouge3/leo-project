@@ -4,15 +4,12 @@
 	import { Label } from "$lib/components/ui/label";
 	import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "$lib/components/ui/card";
 	import { Alert, AlertDescription, AlertTitle } from "$lib/components/ui/alert";
-	import { Music, CircleAlert, Apple } from "lucide-svelte";;
+	import { Music, CircleAlert } from "lucide-svelte";;
 	import { Toaster, toast } from "svelte-sonner";
 	import * as z from "zod";
 	import * as Select from "$lib/components/ui/select";
     import type { Selected } from "bits-ui";
 	import * as RadioGroup from "$lib/components/ui/radio-group";
-    import { onMount } from "svelte";
-    import { browser } from "$app/environment";
-    import { PUBLIC_GEOCODING_API } from "$env/static/public";
 
 	const { data } = $props();
 	const { supabase } = data; 
@@ -75,6 +72,7 @@
 			}
 
 			if (!data || !data.user) {
+				console.error(error);
 				errorMessage = "An unexpected error occurred";
 				return;
 			}
@@ -85,6 +83,7 @@
 
 			if (profileError) {
 				errorMessage = profileError.message;
+				console.error(profileError, data, profileData);
 				await supabase.auth.signOut();
 				return;
 			}

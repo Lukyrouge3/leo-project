@@ -19,68 +19,42 @@
 
 	let filteredFriends = $derived(friends.filter((friend) => friend.name.toLowerCase().includes(searchQuery.toLowerCase()) || friend.instrument.toLowerCase().includes(searchQuery.toLowerCase())));
 
-	function startChat(friendName: string) {
-		toast.success(`Starting chat with ${friendName}`);
-	}
-
-	function addFriend() {
-		toast.success("Friend request sent");
-	}
 </script>
 
-<div class="container mx-auto px-4 max-w-md min-h-screen flex flex-col">
-	<Card class="flex-grow flex flex-col h-screen">
-		<CardHeader class="flex flex-row items-center justify-between py-4 px-6 border-b">
-			<div class="flex items-center space-x-4">
-				<Button variant="ghost" size="icon">
-					<Menu class="h-6 w-6" />
-				</Button>
-				<div class="flex items-center">
-					<Music class="h-6 w-6 text-indigo-500 mr-2" />
-					<CardTitle class="text-xl font-bold">JaMate Friends</CardTitle>
-				</div>
-			</div>
-			<Avatar>
-				<AvatarImage src="/images/user.png" alt="User" />
-				<AvatarFallback>U</AvatarFallback>
-			</Avatar>
-		</CardHeader>
-		<CardContent class="flex-grow p-4 overflow-hidden">
-			<div class="mb-4 relative">
-				<Search class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-				<Input type="text" placeholder="Search friends..." bind:value={searchQuery} class="pl-10" />
-			</div>
-			<ScrollArea class="h-full pr-4">
-				<div class="space-y-4">
-					{#each filteredFriends as friend (friend.id)}
-						<div class="flex items-center justify-between bg-gray-100 p-3 rounded-lg">
-							<div class="flex items-center space-x-3">
-								<Avatar>
-									<AvatarImage src={friend.avatar} alt={friend.name} />
-									<AvatarFallback>{friend.name[0]}</AvatarFallback>
-								</Avatar>
-								<div>
-									<p class="font-semibold">{friend.name}</p>
-									<p class="text-sm text-gray-600">{friend.instrument}</p>
-								</div>
-							</div>
-							<div class="flex items-center space-x-2">
-								<div class={`w-2 h-2 rounded-full ${friend.status === "Online" ? "bg-green-500" : friend.status === "Offline" ? "bg-gray-500" : "bg-yellow-500"}`}></div>
-								<Button variant="ghost" size="icon" onclick={() => startChat(friend.name)}>
-									<MessageSquare class="h-5 w-5" />
-								</Button>
-							</div>
+<div class="container mx-auto px-4 max-w-md flex flex-col">
+	<div class="mb-4 relative">
+		<Search class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+		<Input type="text" placeholder="Search friends..." bind:value={searchQuery} class="pl-10" />
+	</div>
+	<ScrollArea class="h-full pr-4">
+		<div class="space-y-4">
+			{#each filteredFriends as friend (friend.id)}
+				<div class="flex items-center justify-between bg-gray-100 p-3 rounded-lg">
+					<div class="flex items-center space-x-3">
+						<Avatar>
+							<AvatarImage src={friend.avatar} alt={friend.name} />
+							<AvatarFallback>{friend.name[0]}</AvatarFallback>
+						</Avatar>
+						<div>
+							<p class="font-semibold">{friend.name}</p>
+							<p class="text-sm text-gray-600">{friend.instrument}</p>
 						</div>
-					{/each}
+					</div>
+					<div class="flex items-center space-x-2">
+						<div class={`w-2 h-2 rounded-full ${friend.status === "Online" ? "bg-green-500" : friend.status === "Offline" ? "bg-gray-500" : "bg-yellow-500"}`}></div>
+						<Button variant="ghost" size="icon" href="/chat/{friend.id}">
+							<MessageSquare class="h-5 w-5" />
+						</Button>
+					</div>
 				</div>
-			</ScrollArea>
-		</CardContent>
-		<div class="p-4 border-t">
-			<Button onclick={addFriend} class="w-full bg-indigo-500 hover:bg-indigo-600">
-				<UserPlus class="h-4 w-4 mr-2" />
-				Add New Friend
-			</Button>
+			{/each}
 		</div>
-	</Card>
+	</ScrollArea>
+	<div class="p-4 border-t">
+		<Button href="/" class="w-full bg-indigo-500 hover:bg-indigo-600">
+			<UserPlus class="h-4 w-4 mr-2" />
+			Add New Friend
+		</Button>
+	</div>
 	<Toaster />
 </div>
