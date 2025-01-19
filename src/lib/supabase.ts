@@ -236,6 +236,22 @@ export type Database = {
           distance_km: number
         }[]
       }
+      get_profile_with_distance: {
+        Args: {
+          lat: number
+          long: number
+        }
+        Returns: {
+          id: number
+          avatar: string
+          name: string
+          instruments: string
+          music_styles: string
+          bio: string
+          likecount: number
+          distance: number
+        }[]
+      }
       get_profiles_for_user: {
         Args: {
           profile_id: number

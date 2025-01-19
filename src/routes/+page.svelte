@@ -5,25 +5,58 @@
 	import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "$lib/components/ui/card";
 	import { Avatar, AvatarImage, AvatarFallback } from "$lib/components/ui/avatar";
 	import { Badge } from "$lib/components/ui/badge";
-	import { Search, Music, Menu } from "lucide-svelte";;
-	import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "$lib/components/ui/dropdown-menu";
-	import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "$lib/components/ui/sheet";
+	import { Search } from "lucide-svelte";;
+  import { isBrowser } from "@supabase/ssr";
+  import { onMount } from "svelte";
+	import type { Tables } from "$lib/supabase";
+  import { queryMusicians, type Musician } from "@/musicians";
 
 	const {data} = $props();
-	let { musicians, locations } = data;
+	const {supabase, location} = data;
 
 	let searchQuery = $state("");
 	let selectedGenre = $state({value: "", label: "All Genres"});
 	let selectedInstrument = $state({value: "", label: "All Instruments"});
 	let isMobileMenuOpen = $state(false);
 
-	if (!musicians) musicians = [];
+	let musicians: Musician[] = $state([]);
 
 	let filteredMusicians = $derived(musicians.filter((musician) => musician.name.toLowerCase().includes(searchQuery.toLowerCase()) && (selectedGenre.value === "" || musician.music_styles.includes(selectedGenre.value)) && (selectedInstrument.value === "" || musician.instruments.includes(selectedInstrument.value))));
 
 	function toggleMobileMenu() {
 		isMobileMenuOpen = !isMobileMenuOpen;
 	}
+
+	let loading = $state(false);
+	let page = $state(0);
+
+	onMount(async () => {
+		if (isBrowser()) {
+
+			window.onscroll = function(ev) {
+				let isBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.body.offsetHeight;
+
+				console.log(isBottom, loading);
+
+				if (isBottom && !loading) {
+					loading = true;
+					queryMusicians(supabase, location!, ++page).then(query => {
+						console.log(query);
+						if (query) {
+							musicians.push(...query);
+						}
+						loading = false;
+					}).catch(err => {
+						console.error(err);
+						loading = false;
+					});
+				}
+			};
+
+			const query =  await queryMusicians(supabase, location!);
+			if (query) musicians = query;
+		}
+	})
 </script>
 
 
@@ -72,7 +105,7 @@
 						<CardTitle><a href="/profile/{musician.id}">{musician.name}</a></CardTitle>
 						<CardDescription>
 							<span class="font-bold capitalize">{musician.instruments.join(", ")}</span>
-							<br>{#if locations && locations.find(l => l.user_id == musician.user_id)}<span>{Math.round(locations.find(l => l.user_id == musician.user_id)!.distance_km)} km</span>{/if}
+							<br>{#if musician.distance != null}<span>{Math.round(musician.distance)} km</span>{/if}
 						</CardDescription>
 					</div>
 				</div>

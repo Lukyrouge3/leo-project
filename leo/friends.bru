@@ -5,13 +5,14 @@ meta {
 }
 
 post {
-  url: {{base}}/rpc/get_profiles_for_user
+  url: {{base}}/rpc/get_profile_with_distance
   body: json
   auth: none
 }
 
 body:json {
   {
-    "profile_id": 41
+    "lat": 0,
+    "long": 0
   }
 }
