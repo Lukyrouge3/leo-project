@@ -36,5 +36,11 @@ export const load: LayoutLoad = async ({ fetch, data, depends }) => {
         data: { user },
     } = await supabase.auth.getUser()
 
-    return { supabase, session, user }
+		let profile;
+		if (user) {
+			const { data: profileData } = await supabase.from('profiles').select().eq('user_id', user.id).single();
+			profile = profileData;
+		}
+
+    return { supabase, session, user, profile }
 }

@@ -10,9 +10,9 @@ export const load: PageLoad = async ({ parent, params }) => {
 
 	const { data: profile, error: profileError} = await supabase.from("profiles").select("*").eq("user_id", user.id).single();
 
-	if (profileError || !profile) {
-		redirect(302, "/error");
-	}
+	// if (profileError || !profile) {
+	// 	redirect(302, "/error");
+	// }
 
-	redirect(302, "/profile/" + profile.id);
+	return {profile};
 };

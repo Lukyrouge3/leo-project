@@ -83,7 +83,7 @@
 
 			if (profileError) {
 				errorMessage = profileError.message;
-				console.error(profileError, data, profileData);
+				console.error(profileError, data, profileData, { user_id: data.user.id, name, music_styles: musicStyles.map((style) => style.value), instruments: instruments.map((instrument) => instrument.value), level });
 				await supabase.auth.signOut();
 				return;
 			}

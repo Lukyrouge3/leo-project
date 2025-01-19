@@ -173,33 +173,42 @@ export type Database = {
           bio: string
           created_at: string
           id: number
+          instagram: string | null
           instruments: string[]
           level: string
           music_styles: string[]
           name: string
+          spotify: string | null
           user_id: string
+          x: string | null
         }
         Insert: {
           avatar?: string
           bio?: string
           created_at?: string
           id?: number
+          instagram?: string | null
           instruments: string[]
           level: string
           music_styles: string[]
           name: string
+          spotify?: string | null
           user_id: string
+          x?: string | null
         }
         Update: {
           avatar?: string
           bio?: string
           created_at?: string
           id?: number
+          instagram?: string | null
           instruments?: string[]
           level?: string
           music_styles?: string[]
           name?: string
+          spotify?: string | null
           user_id?: string
+          x?: string | null
         }
         Relationships: [
           {

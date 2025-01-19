@@ -30,13 +30,13 @@ import { Button } from "$lib/components/ui/button";
 				<DropdownMenu>
 					<DropdownMenuTrigger>
 						<Avatar>
-							<AvatarImage src="https://api.multiavatar.com/Binx Bond.png" alt="User" />
+							<AvatarImage src="{data.profile?.avatar || "https://api.multiavatar.com/Binx Bond.png"}" alt="User" />
 							<AvatarFallback>U</AvatarFallback>
 						</Avatar>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent>
 						<DropdownMenuItem href="/profile">Profile</DropdownMenuItem>
-						<DropdownMenuItem>Settings</DropdownMenuItem>
+						<DropdownMenuItem href="/settings">Settings</DropdownMenuItem>
 						<DropdownMenuItem href="/logout">Logout</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>

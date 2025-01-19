@@ -21,6 +21,7 @@
 
 </script>
 
+{#if profile}
 <div class="container mx-auto px-4 max-w-md flex flex-col">
 	<div class="mb-4 relative">
 		<Search class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -58,3 +59,4 @@
 	</div>
 	<Toaster />
 </div>
+{/if}
