@@ -1,18 +1,24 @@
 import { redirect } from "@sveltejs/kit";
 import type { PageLoad } from "../$types";
 
+export const ssr = false;
+
 export const load: PageLoad = async ({ parent, params }) => {
-	const { supabase, user } = await parent();
+  const { supabase, user, profile } = await parent();
 
-	if (!user) {
-		redirect(302, "/login");
-	}
+  if (!user || !profile) {
+    redirect(302, "/login");
+  }
 
-	const { data: profile, error: profileError} = await supabase.from("profiles").select("*").eq("user_id", user.id).single();
+  const { data: friends, error } = await supabase.rpc("get_profiles_for_user", {
+    profile_id: profile.id,
+  });
 
-	// if (profileError || !profile) {
-	// 	redirect(302, "/error");
-	// }
+  if (error) {
+    console.error(error);
+  }
 
-	return {profile};
+  return {
+    friends,
+  };
 };

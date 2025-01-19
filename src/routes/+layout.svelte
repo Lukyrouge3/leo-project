@@ -19,6 +19,7 @@ import { Button } from "$lib/components/ui/button";
 		<nav class="hidden md:flex space-x-4">
 			<a href="/" class="text-gray-600 hover:text-gray-900">Home</a>
 			<!-- <a href="/explore" class="text-gray-600 hover:text-gray-900">Explore</a> -->
+			<a href="/friends" class="text-gray-600 hover:text-gray-900">Chat</a>
 			<a href="/about" class="text-gray-600 hover:text-gray-900">About</a>
 			{#if !data.user}
 				<a href="/login" class="text-gray-600 hover:text-gray-900">Login</a>
@@ -55,6 +56,7 @@ import { Button } from "$lib/components/ui/button";
 						<a href="/" class="text-gray-600 hover:text-gray-900">Home</a>
 						<!-- <a href="/explore" class="text-gray-600 hover:text-gray-900">Explore</a> -->
 						<a href="/about" class="text-gray-600 hover:text-gray-900">About</a>
+						<a href="/friends" class="text-gray-600 hover:text-gray-900">Chat</a>
 						{#if !data.user}
 							<a href="/login" class="text-gray-600 hover:text-gray-900">Login</a>
 							<a href="/register" class="text-gray-600 hover:text-gray-900">Register</a>

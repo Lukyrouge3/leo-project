@@ -7,17 +7,13 @@
 	import { Search, Music, Menu, MessageSquare, UserPlus } from "lucide-svelte";;
 	import { Toaster, toast } from "svelte-sonner";
 
-	let friends = $state([
-		{ id: 1, name: "John Doe", instrument: "Guitar", status: "Online", avatar: "/images/placeholder.png" },
-		{ id: 2, name: "Jane Smith", instrument: "Drums", status: "Offline", avatar: "/images/placeholder.png" },
-		{ id: 3, name: "Mike Johnson", instrument: "Bass", status: "Online", avatar: "/images/placeholder.png" },
-		{ id: 4, name: "Emily Brown", instrument: "Vocals", status: "Away", avatar: "/images/placeholder.png" },
-		{ id: 5, name: "Chris Lee", instrument: "Keyboard", status: "Online", avatar: "/images/placeholder.png" },
-	]);
+	let { data } = $props();
+	let { profile, friends } = data;
 
 	let searchQuery = $state("");
+	let friendsArray = $derived(friends || []);
 
-	let filteredFriends = $derived(friends.filter((friend) => friend.name.toLowerCase().includes(searchQuery.toLowerCase()) || friend.instrument.toLowerCase().includes(searchQuery.toLowerCase())));
+	let filteredFriends = $derived(friendsArray.filter((friend) => friend.name.toLowerCase().includes(searchQuery.toLowerCase())));
 
 </script>
 
@@ -38,11 +34,11 @@
 						</Avatar>
 						<div>
 							<p class="font-semibold">{friend.name}</p>
-							<p class="text-sm text-gray-600">{friend.instrument}</p>
+							<p class="text-sm text-gray-600">{friend.instruments.join(', ')}</p>
 						</div>
 					</div>
 					<div class="flex items-center space-x-2">
-						<div class={`w-2 h-2 rounded-full ${friend.status === "Online" ? "bg-green-500" : friend.status === "Offline" ? "bg-gray-500" : "bg-yellow-500"}`}></div>
+						<!-- <div class={`w-2 h-2 rounded-full ${friend.status === "Online" ? "bg-green-500" : friend.status === "Offline" ? "bg-gray-500" : "bg-yellow-500"}`}></div> -->
 						<Button variant="ghost" size="icon" href="/chat/{friend.id}">
 							<MessageSquare class="h-5 w-5" />
 						</Button>
