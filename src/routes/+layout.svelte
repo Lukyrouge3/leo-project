@@ -6,8 +6,16 @@ import { Button } from "$lib/components/ui/button";
 	import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "$lib/components/ui/dropdown-menu";
 	import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "$lib/components/ui/sheet";
 	import type { PageData } from './$types';
+  import { invalidate } from "$app/navigation";
 
 	export let data: PageData;
+
+	async function logout() {
+		await data.supabase.auth.signOut();
+	
+		invalidate('supabase:auth');	
+		window.location.href = "/login";
+	}
 </script>
 
 <div class="container mx-auto px-4 max-w-md">
@@ -38,7 +46,7 @@ import { Button } from "$lib/components/ui/button";
 					<DropdownMenuContent>
 						<DropdownMenuItem href="/profile">Profile</DropdownMenuItem>
 						<DropdownMenuItem href="/settings">Settings</DropdownMenuItem>
-						<DropdownMenuItem href="/logout">Logout</DropdownMenuItem>
+						<DropdownMenuItem onclick={logout}>Logout</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
 			{/if}

@@ -105,7 +105,7 @@
 						<CardTitle><a href="/profile/{musician.id}">{musician.name}</a></CardTitle>
 						<CardDescription>
 							<span class="font-bold capitalize">{musician.instruments.join(", ")}</span>
-							<br>{#if musician.distance != null}<span>{Math.round(musician.distance)} km</span>{/if}
+							<br>{#if musician.distance != null}<span>{(musician.distance / 1000).toFixed(1)} km</span>{/if}
 						</CardDescription>
 					</div>
 				</div>

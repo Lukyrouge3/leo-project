@@ -48,8 +48,8 @@ export type Musician = {
 export async function queryMusicians(supabase: ReturnType<typeof createBrowserClient<Database>>, user?: { latitude: number, longitude: number }, page = 0, count = 10): Promise<Musician[] | null> {
 
 	const { data: musicians, error } = await supabase.rpc('get_profile_with_distance', {
-		lat: user!.latitude,
-		long: user!.longitude
+		lat: user?.latitude || 0,
+		long: user?.longitude || 0
 	}).order('distance', {ascending: true}).range(page * count, (page + 1) * count - 1);
 
 	return musicians;

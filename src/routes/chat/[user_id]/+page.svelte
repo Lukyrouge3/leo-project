@@ -16,6 +16,7 @@
 	import { Send, Music, Menu } from "lucide-svelte";
 	import { Toaster, toast } from "svelte-sonner";
     import type { Tables } from "@/supabase.js";
+  import { onMount } from "svelte";
 
 	// let messages = $state([
 	// 	{
@@ -77,11 +78,18 @@
 			sendMessage();
 		}
 	}
+
+	let scrollArea = $state<any>();
+
+	const scrollToBottom = async (node: any) => {
+    node.scroll({ top: node.scrollHeight, behavior: 'smooth' });
+  }; 
 </script>
 
-<div class="flex-grow flex flex-col h-screen">
+<div class="flex-grow flex flex-col h-[calc(100vh-72px)]">
+	<div class="-mt-10 px-2 py-2 text-center text-2xl border-b border-gray-400">{contact?.name}</div>
 	<div class="flex-grow p-4 overflow-hidden flex flex-col">
-		<ScrollArea class="h-3/4 pr-4">
+		<ScrollArea class="h-3/4 pr-4" bind:this={scrollArea}>
 			<div class="space-y-4">
 				{#each messages as message}
 					{@const sender = profile!.id === message.sender_id ? profile!.name : contact!.name}
