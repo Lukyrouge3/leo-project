@@ -44,9 +44,16 @@
 		}
 	}
 
-	function handleGoogleLogin() {
-		// Implement Google login logic here
-		console.log("Google login clicked");
+	async function handleGoogleLogin() {
+		const { error } = await supabase.auth.signInWithOAuth({
+			provider: 'google',
+			options: {
+				redirectTo: `${window.location.origin}/auth/callback`,
+			},
+		});
+		if (error) {
+			errorMessage = error.message;
+		}
 	}
 
 	function handleAppleLogin() {
